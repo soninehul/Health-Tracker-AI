@@ -70,14 +70,13 @@ export function Goals() {
       <header className="page-header">
         <h1>Long-term health goals</h1>
         <p className="lead">
-          Choose a goal archetype and describe what success looks like for you. Only one goal is active at a time for AI
-          personalization.
+          Choose a goal type and describe what you are aiming for. Only one goal is active at a time for AI Insights.
         </p>
       </header>
 
       <div className="panel">
         <h2>Add a new goal</h2>
-        <div className="form-grid">
+        <div className="form-grid goals-form-grid">
           <label>
             Goal type
             <select value={goalType} onChange={(e) => setGoalType(e.target.value as GoalType)}>
@@ -89,7 +88,7 @@ export function Goals() {
             </select>
           </label>
           <label>
-            Custom title <span className="muted">(optional)</span>
+            Custom title
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Lose 8 kg by summer" />
           </label>
           <label style={{ gridColumn: '1 / -1' }}>
