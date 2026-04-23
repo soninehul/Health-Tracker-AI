@@ -35,7 +35,7 @@ export function Layout() {
             Journal
           </NavLink>
           <NavLink to="/insights" className={linkClass}>
-            AI insights
+            AI Insights
           </NavLink>
         </nav>
         <div className="sidebar-footer">

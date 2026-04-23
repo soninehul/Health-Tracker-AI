@@ -84,7 +84,7 @@ export function Dashboard() {
             Write in journal
           </Link>
           <Link to="/insights" className="btn secondary inline">
-            AI weekly summary
+            AI Insights
           </Link>
         </div>
       </div>
