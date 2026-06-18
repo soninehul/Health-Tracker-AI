@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../api/client'
+import { api, setUnauthorizedHandler } from '../api/client'
 import type { User } from '../types'
 
 type AuthState = {
@@ -84,12 +84,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [login],
   )
 
-  const logout = useCallback(() => {
+  const clearSession = useCallback(() => {
     localStorage.removeItem('token')
     setToken(null)
     setUser(null)
+  }, [])
+
+  const logout = useCallback(() => {
+    clearSession()
     navigate('/login')
-  }, [navigate])
+  }, [clearSession, navigate])
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      clearSession()
+      navigate('/login', { replace: true })
+    })
+    return () => setUnauthorizedHandler(null)
+  }, [clearSession, navigate])
 
   const value = useMemo(
     () => ({ user, token, loading, login, register, logout, refreshUser }),
